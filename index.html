@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Клікай</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+  </head>
+  <body>
+    <div class="animated-bg">
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+    </div>
+
+    <div class="container">
+      <div id="point">0 очків</div>
+      <div class="timer">
+        <div id="timerMin">01</div>
+        <div>:</div>
+        <div id="timerSec">00</div>
+      </div>
+      <div class="game-area">
+        <div class="start-screen">
+          <h1>Натисни кнопку, щоб почати гру</h1>
+
+          <div class="difficulty">
+            <button class="level-btn active" id="eazy">Легкий</button>
+            <button class="level-btn" id="medium">Середній</button>
+            <button class="level-btn" id="hard">Важкий</button>
+          </div>
+
+          <button id="start-btn">Старт</button>
+          <button id="show-records-btn" class="records-btn">Рекорди</button>
+        </div>
+
+        <div class="game-field" id="game-field">
+          <h1 id="startButton">5</h1>
+          <div id="circle"></div>
+        </div>
+      </div>
+
+      <div class="sidebar" id="records-sidebar">
+        <h2>Рекорди</h2>
+        <div class="record-list">
+          <div class="record" id="record-easy">Легкий: 0</div>
+          <div class="record" id="record-medium">Середній: 0</div>
+          <div class="record" id="record-hard">Важкий: 0</div>
+        </div>
+      </div>
+
+      <div id="modalEnd">
+        <div class="modal-content">
+          <h2>Гру завершено!</h2>
+          <h2 id="elseRecord"></h2>
+          <p>Твій рахунок: <span id="finalScore">0</span> очків</p>
+          <button id="closeModal">Закрити</button>
+        </div>
+      </div>
+    </div>
+    <audio id="gameMusic" src="music.mp3" loop></audio>
+    <script src="script.js"></script>
+  </body>
+</html>

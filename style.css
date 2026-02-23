@@ -1,0 +1,324 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.animated-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.animated-bg .circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.circle1 {
+  width: 250px;
+  height: 250px;
+  background: #fff;
+  top: 15%;
+  left: 10%;
+}
+.circle2 {
+  width: 350px;
+  height: 350px;
+  background: #ffd700;
+  top: 55%;
+  left: 70%;
+}
+.circle3 {
+  width: 150px;
+  height: 150px;
+  background: #ff69b4;
+  top: 80%;
+  left: 40%;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-60px) translateX(40px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.game-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.start-screen {
+  text-align: center;
+  color: #fff;
+}
+
+.start-screen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 25px;
+  padding: 20px;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.difficulty {
+  margin-bottom: 20px;
+}
+
+.level-btn {
+  padding: 10px 25px;
+  margin: 0 5px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.8);
+  color: #3498db;
+  transition: 0.3s;
+}
+
+.level-btn:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+
+.level-btn.active {
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid blue;
+}
+
+#start-btn {
+  padding: 12px 50px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: #fff;
+  color: #3498db;
+  transition: 0.3s;
+  margin-bottom: 10px;
+}
+
+#start-btn:hover {
+  transform: scale(1.1);
+  background: #e0f7ff;
+}
+
+.records-btn {
+  display: block;
+  margin: 10px auto 0;
+  padding: 10px 30px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.8);
+  color: #3498db;
+  transition: 0.3s;
+}
+
+.records-btn:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+.game-field {
+  width: 100%;
+  display: none;
+  justify-content: center;   
+  align-items: center;       
+  width: 100%;
+  height: 100vh;             
+  position: relative;
+}
+
+#point {
+  display: none;
+  color: red;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.timer {
+  display: none;
+  font-size: 24px;
+  color: green;
+  font-weight: 600;
+  position: absolute;
+  left: 48%;
+  top: 15px;
+}
+
+@media screen and (max-width:1400px) {.timer {left: 47%;}}
+@media screen and (max-width:1100px) {.timer {left: 46%;}}
+@media screen and (max-width:900px) {.timer {left: 45%;}}
+@media screen and (max-width:750px) {.timer {left: 44%;}}
+@media screen and (max-width:550px) {.timer {left: 43%;}}
+@media screen and (max-width:400px) {.timer {left: 42%;}}
+
+.sidebar {
+  width: 250px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.record-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.game-field h1 {
+  margin: 0;
+  font-size: 5rem;          
+  color: #fff;
+  text-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.record {
+  padding: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column-reverse;
+  }
+  .record-list {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    justify-content: center;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .record {
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    margin-right: 10px;
+  }
+}
+
+/* Ігрові круги - повністю непрозорі */
+.game-field .circle {
+  display: block;
+  width: 100px;
+  height: 100px;
+  background-color: #ff4757;
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  opacity: 1;
+  box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+}
+
+/* Для старого елемента #circle (якщо використовується) */
+#circle {
+  display: none;
+  width: 100px;
+  height: 100px;
+  background-color: #ff4757;
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  opacity: 1;
+}
+
+#modalEnd {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); 
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#modalEnd .modal-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  max-width: 400px;
+  width: 90%;
+}
+
+#modalEnd .modal-content h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #333;
+}
+
+#modalEnd .modal-content p {
+  margin-bottom: 25px;
+  font-size: 18px;
+  color: #555;
+}
+
+#modalEnd .modal-content button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#modalEnd .modal-content button:hover {
+  background-color: #45a049;
+}
